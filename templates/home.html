@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OnStore | Online Shopping</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .nav-btn:hover {
+            color: #2563eb;
+        }
+
+        /* CART ICON */
+
+        .cart-link {
+            position: relative;
+            font-size: 24px !important;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: #ef4444;
+            color: white;
+            font-size: 11px;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            margin: 35px auto;
+            padding: 85px 8%;
+            width: 90%;
+            border-radius: 18px;
+            background: linear-gradient(
+                120deg,
+                #e8efff,
+                #dbeafe
+            );
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 18px;
+            color: #172554;
+        }
+
+        .hero p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .hero-image {
+            font-size: 130px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 28px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+        /* WHY CHOOSE US */
+
+        .why-us {
+            padding: 55px 7%;
+            text-align: center;
+            background: white;
+            margin-top: 35px;
+        }
+
+        .why-us h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #ddd;
+        }
+
+        .feature-card i {
+            font-size: 38px;
+            color: #2563eb;
+        }
+
+        .feature-card h3 {
+            margin: 15px 0;
+        }
+
+        .feature-card p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* PRODUCTS SECTION */
+
+        .products {
+            padding: 55px 7%;
+        }
+
+        .products h2 {
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+
+        .product-subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px #ddd;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 18px #ccc;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .no-image {
+            height: 210px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e8efff;
+            color: #777;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .category {
+            color: #2563eb;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .product-info h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .product-info h3 a {
+            text-decoration: none;
+            color: #222;
+        }
+
+        .product-info h3 a:hover {
+            color: #2563eb;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .stock {
+            font-size: 13px;
+            color: green;
+        }
+
+        .out-stock {
+            font-size: 13px;
+            color: red;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            color: #777;
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+
+        /* BOTTOM SHOPPING BANNER */
+
+        .shopping-banner {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin: 30px 7%;
+            border-radius: 15px;
+        }
+
+        .shopping-banner h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .shopping-banner p {
+            color: #dbeafe;
+            margin-bottom: 20px;
+        }
+
+        .shopping-banner a {
+            display: inline-block;
+            background: white;
+            color: #172554;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 50px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        footer p {
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 50px 7%;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-image {
+                font-size: 85px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products {
+                padding: 35px 5%;
+            }
+
+            .hero {
+                width: 94%;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a,
+            .nav-btn {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <a href="/" class="logo">OnStore.</a>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'profile' %}">
+                    My Account
+                </a>
+
+                <form method="POST"
+                      action="{% url 'logout' %}"
+                      style="display:inline;">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="nav-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}">
+                    Register
+                </a>
+
+            {% endif %}
+
+            <!-- CART ICON FOR ALL USERS -->
+
+            <a href="{% url 'cart_detail' %}"
+               class="cart-link">
+
+                <i class="bi bi-cart3"></i>
+
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Discover Your Style.</h1>
+
+            <p>
+                Everything you need, all in one place.
+                Discover amazing products at great prices
+                and enjoy a convenient online shopping
+                experience with OnStore.
+            </p>
+
+            <a href="#products" class="shop-btn">
+                Shop Now <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <i class="bi bi-bag-heart"></i>
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE ONSTORE -->
+
+    <section class="why-us">
+
+        <h2>Why Choose OnStore?</h2>
+
+        <p class="section-subtitle">
+            We make online shopping simple and convenient.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <i class="bi bi-truck"></i>
+
+                <h3>Fast Delivery</h3>
+
+                <p>
+                    Get your favourite products delivered
+                    conveniently to your doorstep.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <i class="bi bi-shield-check"></i>
+
+                <h3>Secure Shopping</h3>
+
+                <p>
+                    Enjoy a convenient and reliable
+                    shopping experience.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <i class="bi bi-tags"></i>
+
+                <h3>Best Prices</h3>
+
+                <p>
+                    Discover great products at
+                    attractive prices.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED PRODUCTS -->
+
+    <section class="products" id="products">
+
+        <h2>Featured Products</h2>
+
+        <p class="product-subtitle">
+            Explore our latest collection and find your favourites.
+        </p>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="product-card">
+
+                    {% if product.image %}
+
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+
+                    {% else %}
+
+                        <div class="no-image">
+                            No Image Available
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="product-info">
+
+                        <p class="category">
+                            {{ product.category.name }}
+                        </p>
+
+                        <h3>
+
+                            <a href="{% url 'product_detail' product.id %}">
+                                {{ product.name }}
+                            </a>
+
+                        </h3>
+
+                        <p class="description">
+                            {{ product.description }}
+                        </p>
+
+                        <p class="price">
+                            ₹{{ product.price }}
+                        </p>
+
+
+                        {% if product.stock > 0 %}
+
+                            <p class="stock">
+                                <i class="bi bi-check-circle"></i>
+                                In Stock ({{ product.stock }})
+                            </p>
+
+                        {% else %}
+
+                            <p class="out-stock">
+                                <i class="bi bi-x-circle"></i>
+                                Out of Stock
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="empty">
+                    No products available yet. Stay tuned!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOPPING BANNER -->
+
+    <section class="shopping-banner">
+
+        <h2>Start Shopping Today!</h2>
+
+        <p>
+            Great products and a better shopping
+            experience are just a click away.
+        </p>
+
+        <a href="#products">
+            Explore Products
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="/" class="logo">
+            OnStore.
+        </a>
+
+        <p>
+            Your One-Stop Online Shopping Destination.
+        </p>
+
+        <p>
+            Shop Smart. Shop Easy. Shop OnStore.
+        </p>
+
+        <p>
+            © 2026 OnStore. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

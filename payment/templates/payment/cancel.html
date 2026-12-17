@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Cancelled | OnStore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .box {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+        }
+        h1 { color: #dc2626; }
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 6px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Payment Cancelled</h1>
+        <p>Your payment was cancelled. Your cart items are still saved.</p>
+        <a href="{% url 'checkout' %}">Try Again</a>
+        <a href="{% url 'cart_detail' %}">View Cart</a>
+    </div>
+</body>
+</html>
