@@ -181,10 +181,18 @@
             margin-bottom: 16px;
         }
 
+        .search-group {
+            flex: 1;
+            min-width: 260px;
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
         .search-input-wrap {
             position: relative;
             flex: 1;
-            min-width: 230px;
+            min-width: 0;
             display: flex;
             align-items: center;
         }
@@ -920,15 +928,21 @@
 
         <form method="GET" action="/#products" class="filter-bar">
 
-            <div class="search-input-wrap">
-                <i class="bi bi-search"></i>
-                <input type="text"
-                       name="q"
-                       value="{{ search_query }}"
-                       placeholder="Search products or categories...">
+            <div class="search-group">
+                <div class="search-input-wrap">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           name="q"
+                           value="{{ search_query }}"
+                           placeholder="Search products or categories...">
+                </div>
+
+                <button type="submit" class="filter-btn">
+                    <i class="bi bi-search"></i> Search
+                </button>
             </div>
 
-            <select name="category" aria-label="Filter by category">
+            <select name="category" aria-label="Filter by category" onchange="this.form.submit()">
                 <option value="">All Categories</option>
                 {% for category in categories %}
                     <option value="{{ category.id }}"
@@ -937,10 +951,6 @@
                     </option>
                 {% endfor %}
             </select>
-
-            <button type="submit" class="filter-btn">
-                <i class="bi bi-search"></i> Search
-            </button>
 
             {% if search_query or selected_category %}
                 <a href="/#products" class="clear-btn">Clear</a>
