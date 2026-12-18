@@ -239,9 +239,58 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 0;
+            gap: 14px;
+            padding: 12px 0;
             border-top: 1px solid #f1f5f9;
             font-size: 14px;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .item-thumb {
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .item-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .item-meta a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .item-meta a:hover {
+            color: var(--primary);
+        }
+
+        .item-meta small {
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .lookup-form {
@@ -422,7 +471,23 @@
                     <h3 style="font-size:15px; margin-bottom:8px;">Ordered Items</h3>
                     {% for item in order.items.all %}
                         <div class="item-row">
-                            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                            <div class="item-left">
+                                <div class="item-thumb">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                                    {% else %}
+                                        <i class="bi bi-image" style="font-size:20px; color:var(--muted);"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="item-meta">
+                                    {% if item.product.available %}
+                                        <a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a>
+                                    {% else %}
+                                        <strong>{{ item.product.name }}</strong>
+                                    {% endif %}
+                                    <small>Qty: {{ item.quantity }}</small>
+                                </div>
+                            </div>
                             <strong>₹{{ item.price }}</strong>
                         </div>
                     {% endfor %}
