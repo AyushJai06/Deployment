@@ -91,3 +91,27 @@ class PaymentTests(TestCase):
         self.assertEqual(self.payment.stripe_payment_intent_id, 'pi_test_456')
         self.assertEqual(self.order.status, 'Confirmed')
         self.assertEqual(self.product.stock, 3)
+
+    def test_create_checkout_session_blocks_unauthorized_and_already_paid(self):
+        session = self.client.session
+        session['pending_order_id'] = self.order.id
+        session.save()
+
+        # Not in allowed_order_ids and not logged-in owner
+        resp_unauth = self.client.post(reverse('create_checkout_session'))
+        self.assertEqual(resp_unauth.status_code, 403)
+
+        # Grant ownership, mark order Confirmed
+        session['allowed_order_ids'] = [self.order.id]
+        session.save()
+        self.order.status = 'Confirmed'
+        self.order.save(update_fields=['status'])
+
+        resp_ineligible = self.client.post(reverse('create_checkout_session'))
+        self.assertEqual(resp_ineligible.status_code, 400)
+
+    def test_payment_success_hides_unowned_payment_and_order(self):
+        resp = self.client.get(reverse('payment_success') + '?session_id=cs_test_123')
+        self.assertEqual(resp.status_code, 200)
+        self.assertIsNone(resp.context['order'])
+        self.assertIsNone(resp.context['payment'])

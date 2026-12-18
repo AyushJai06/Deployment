@@ -1,4 +1,6 @@
 
+import time
+from django.core.cache import cache
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404
 from django.db import transaction
@@ -196,6 +198,40 @@ def order_success(request, order_id):
 
 
 ORDER_TIMELINE = ['Pending', 'Confirmed', 'Shipped', 'Delivered']
+LOOKUP_FAILURE_LIMIT = 5
+LOOKUP_WINDOW_SECONDS = 600
+
+
+def _client_ip(request):
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    if forwarded:
+        return forwarded.split(',')[0].strip()
+    return request.META.get('REMOTE_ADDR', 'unknown')
+
+
+def _lookup_rate_key(request):
+    return f"order_lookup_failures:{_client_ip(request)}"
+
+
+def _recent_failures(request):
+    now = time.time()
+    cutoff = now - LOOKUP_WINDOW_SECONDS
+    session_failures = [
+        ts for ts in request.session.get('order_lookup_failures', []) if ts > cutoff
+    ]
+    ip_failures = [
+        ts for ts in cache.get(_lookup_rate_key(request), []) if ts > cutoff
+    ]
+    return max(len(session_failures), len(ip_failures)), session_failures, ip_failures
+
+
+def _record_lookup_failure(request, session_failures, ip_failures):
+    now = time.time()
+    session_failures = session_failures + [now]
+    ip_failures = ip_failures + [now]
+    request.session['order_lookup_failures'] = session_failures
+    request.session.modified = True
+    cache.set(_lookup_rate_key(request), ip_failures, timeout=LOOKUP_WINDOW_SECONDS)
 
 
 def my_orders(request):
@@ -208,7 +244,10 @@ def my_orders(request):
         order_id_input = request.POST.get('order_id', '').strip().lstrip('#')
         email_input = request.POST.get('email', '').strip()
 
-        if not order_id_input.isdigit() or not email_input:
+        failure_count, session_failures, ip_failures = _recent_failures(request)
+        if failure_count >= LOOKUP_FAILURE_LIMIT:
+            error = 'Too many lookup attempts. Please wait a few minutes and try again.'
+        elif not order_id_input.isdigit() or not email_input:
             error = 'Please enter a valid Order ID and the checkout email address.'
         else:
             found_order = Order.objects.filter(
@@ -219,8 +258,11 @@ def my_orders(request):
                 if found_order.id not in allowed_orders:
                     allowed_orders.append(found_order.id)
                     request.session['allowed_order_ids'] = allowed_orders
-                    request.session.modified = True
+                request.session.pop('order_lookup_failures', None)
+                request.session.modified = True
+                cache.delete(_lookup_rate_key(request))
             else:
+                _record_lookup_failure(request, session_failures, ip_failures)
                 error = 'No order found matching that Order ID and email.'
 
     query = Q(id__in=allowed_orders)

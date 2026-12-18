@@ -23,3 +23,17 @@ class AccountSecurityTests(TestCase):
             {'username': 'alice', 'password': 'strong-password-123'},
         )
         self.assertRedirects(response, '/cart/', fetch_redirect_response=False)
+
+    def test_brute_force_login_triggers_axes_lockout(self):
+        login_url = reverse('login')
+        for _ in range(5):
+            self.client.post(
+                login_url,
+                {'username': 'alice', 'password': 'wrong-password'},
+            )
+
+        locked_resp = self.client.post(
+            login_url,
+            {'username': 'alice', 'password': 'strong-password-123'},
+        )
+        self.assertEqual(locked_resp.status_code, 429)

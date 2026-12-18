@@ -1,5 +1,6 @@
 from decimal import Decimal
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.test import Client, TestCase
 from django.urls import reverse
 from store.models import Category, Product
@@ -8,6 +9,7 @@ from .models import Order
 
 class OrderCheckoutTests(TestCase):
     def setUp(self):
+        cache.clear()
         self.category = Category.objects.create(name='Decor')
         self.product = Product.objects.create(
             category=self.category,
@@ -113,3 +115,31 @@ class OrderCheckoutTests(TestCase):
         # Legacy /orders/track/ redirects to /orders/my-orders/
         redirect_resp = guest_client.get(reverse('track_order'))
         self.assertRedirects(redirect_resp, reverse('my_orders'))
+
+    def test_my_orders_lookup_rate_limit(self):
+        cache.clear()
+        order = Order.objects.create(
+            customer_name='Guest',
+            email='guest@example.com',
+            phone='9876543211',
+            address='456 Side St',
+            city='Pune',
+            state='MH',
+            pincode='411001',
+            total_amount=Decimal('500.00'),
+            payment_method='COD',
+        )
+        client = Client()
+        for _ in range(5):
+            client.post(
+                reverse('my_orders'),
+                {'order_id': str(order.id), 'email': 'wrong@example.com'},
+            )
+
+        throttled = client.post(
+            reverse('my_orders'),
+            {'order_id': str(order.id), 'email': 'guest@example.com'},
+        )
+        self.assertEqual(throttled.status_code, 200)
+        self.assertIn('Too many lookup attempts', throttled.context['error'])
+        self.assertEqual(throttled.context['order_cards'], [])
