@@ -1,7 +1,10 @@
 from decimal import Decimal
+import os
+from unittest.mock import patch
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
+import config.urls as root_urls
 from orders.models import Order
 from .models import UserProfile
 
@@ -121,3 +124,10 @@ class AccountSecurityTests(TestCase):
         created = User.objects.get(username='newshopper')
         self.assertTrue(UserProfile.objects.filter(user=created).exists())
         self.assertEqual(int(self.client.session['_auth_user_id']), created.id)
+
+    @override_settings(DEBUG=False)
+    @patch.dict(os.environ, {'ENABLE_ADMIN': ''}, clear=False)
+    def test_admin_disabled_in_production_by_default(self):
+        patterns = root_urls.build_urlpatterns()
+        routes = [str(p.pattern) for p in patterns]
+        self.assertNotIn('admin/', routes)
