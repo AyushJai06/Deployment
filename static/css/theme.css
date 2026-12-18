@@ -27,52 +27,56 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] body {
-    background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.16), transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.14), transparent 36%),
-        #0b1120 !important;
-    color: #f1f5f9 !important;
+    background: #0B1120 !important;
+    color: #F9FAFB !important;
 }
 
 html[data-theme="dark"] nav {
-    background: rgba(11, 17, 32, 0.88) !important;
-    border-bottom-color: #1e293b !important;
+    background: rgba(11, 17, 32, 0.9) !important;
+    border-bottom-color: #273449 !important;
     box-shadow: 0 4px 22px rgba(2, 6, 23, 0.5) !important;
 }
 
 html[data-theme="dark"] .nav-links a,
 html[data-theme="dark"] .nav-btn {
-    color: #cbd5e1 !important;
+    color: #F9FAFB !important;
 }
 
 html[data-theme="dark"] .nav-links a:hover,
 html[data-theme="dark"] .nav-btn:hover,
 html[data-theme="dark"] .nav-links a.active {
-    color: #93c5fd !important;
-    background: rgba(59, 130, 246, 0.18) !important;
+    color: #818CF8 !important;
+    background: rgba(99, 102, 241, 0.16) !important;
 }
 
 html[data-theme="dark"] .theme-toggle {
-    background: #172554;
-    border-color: #253b73;
-    color: #fde68a;
+    background: #111827;
+    border-color: #273449;
+    color: #F9FAFB;
 }
 
 html[data-theme="dark"] .theme-toggle:hover {
-    background: #1e3a8a;
-    color: #fef3c7;
+    background: #818CF8;
+    border-color: #818CF8;
+    color: #F9FAFB;
 }
 
 html[data-theme="dark"] .cart-link {
-    background: #16213a !important;
-    border-color: #243456 !important;
-    color: #f8fafc !important;
+    background: #111827 !important;
+    border-color: #273449 !important;
+    color: #F9FAFB !important;
+}
+
+html[data-theme="dark"] .cart-link:hover {
+    border-color: #818CF8 !important;
+    color: #818CF8 !important;
 }
 
 html[data-theme="dark"] .cart-count {
-    border-color: #0b1120 !important;
+    border-color: #0B1120 !important;
 }
 
+/* Cards (#111827) & Borders (#273449) */
 html[data-theme="dark"] .filter-bar,
 html[data-theme="dark"] .product-card,
 html[data-theme="dark"] .feature-card,
@@ -87,35 +91,42 @@ html[data-theme="dark"] .category-pill:not(.active),
 html[data-theme="dark"] .container,
 html[data-theme="dark"] .box,
 html[data-theme="dark"] .cart-item,
-html[data-theme="dark"] .checkout-item {
-    background: #111a2e !important;
-    border-color: #1e2c4a !important;
-    color: #f1f5f9 !important;
+html[data-theme="dark"] .checkout-item,
+html[data-theme="dark"] .hero {
+    background: #111827 !important;
+    border-color: #273449 !important;
+    color: #F9FAFB !important;
     box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45) !important;
 }
 
-html[data-theme="dark"] .summary {
-    background: #16213a !important;
-    border: 1px solid #243456 !important;
+html[data-theme="dark"] .product-card:hover,
+html[data-theme="dark"] .feature-card:hover,
+html[data-theme="dark"] .category-pill:not(.active):hover {
+    border-color: #818CF8 !important;
 }
 
-html[data-theme="dark"] .hero {
-    background:
-        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.28), transparent 42%),
-        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.18), transparent 40%),
-        linear-gradient(135deg, #111c36 0%, #172554 55%, #1e1b4b 100%) !important;
-    border-color: #273c75 !important;
-    box-shadow: 0 22px 50px rgba(2, 6, 23, 0.55) !important;
+html[data-theme="dark"] .category-pill:not(.active):hover {
+    color: #818CF8 !important;
+}
+
+html[data-theme="dark"] .summary {
+    background: #0B1120 !important;
+    border: 1px solid #273449 !important;
 }
 
 html[data-theme="dark"] .hero-badge,
 html[data-theme="dark"] .hero-image,
 html[data-theme="dark"] .feature-icon {
-    background: rgba(15, 23, 42, 0.78) !important;
-    border-color: #2b3f6b !important;
-    color: #93c5fd !important;
+    background: #0B1120 !important;
+    border-color: #273449 !important;
+    color: #818CF8 !important;
 }
 
+/* Headings (#F9FAFB) */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
 html[data-theme="dark"] .hero h1,
 html[data-theme="dark"] .products h2,
 html[data-theme="dark"] .why-us h2,
@@ -126,9 +137,16 @@ html[data-theme="dark"] .item-meta a,
 html[data-theme="dark"] .price,
 html[data-theme="dark"] .details h1,
 html[data-theme="dark"] .container h1 {
-    color: #f8fafc !important;
+    color: #F9FAFB !important;
 }
 
+html[data-theme="dark"] .product-info h3 a:hover,
+html[data-theme="dark"] .item-meta a:hover {
+    color: #818CF8 !important;
+}
+
+/* Paragraphs (#9CA3AF) */
+html[data-theme="dark"] p:not(.price),
 html[data-theme="dark"] .hero p,
 html[data-theme="dark"] .product-subtitle,
 html[data-theme="dark"] .section-subtitle,
@@ -141,9 +159,38 @@ html[data-theme="dark"] .meta-box small,
 html[data-theme="dark"] .item-meta small,
 html[data-theme="dark"] .item-details p,
 html[data-theme="dark"] .subtitle {
-    color: #94a3b8 !important;
+    color: #9CA3AF !important;
 }
 
+/* Primary Buttons (#6366F1 -> Hover #818CF8) */
+html[data-theme="dark"] .filter-btn,
+html[data-theme="dark"] .shop-btn,
+html[data-theme="dark"] .btn-cart,
+html[data-theme="dark"] .lookup-btn,
+html[data-theme="dark"] .category-pill.active,
+html[data-theme="dark"] .step.current,
+html[data-theme="dark"] .empty-orders a,
+html[data-theme="dark"] .shopping-banner a,
+html[data-theme="dark"] button[type="submit"]:not(.nav-btn):not(.theme-toggle):not(.remove) {
+    background: #6366F1 !important;
+    border-color: #6366F1 !important;
+    color: #F9FAFB !important;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.28) !important;
+}
+
+html[data-theme="dark"] .filter-btn:hover,
+html[data-theme="dark"] .shop-btn:hover,
+html[data-theme="dark"] .btn-cart:hover,
+html[data-theme="dark"] .lookup-btn:hover,
+html[data-theme="dark"] .empty-orders a:hover,
+html[data-theme="dark"] .shopping-banner a:hover,
+html[data-theme="dark"] button[type="submit"]:not(.nav-btn):not(.theme-toggle):not(.remove):hover {
+    background: #818CF8 !important;
+    border-color: #818CF8 !important;
+    color: #F9FAFB !important;
+}
+
+/* Inputs, Selects & Secondary Controls */
 html[data-theme="dark"] .filter-bar input[type="text"],
 html[data-theme="dark"] .filter-bar select,
 html[data-theme="dark"] .field input,
@@ -157,44 +204,59 @@ html[data-theme="dark"] .step:not(.current):not(.done),
 html[data-theme="dark"] .view-link,
 html[data-theme="dark"] .btn-view,
 html[data-theme="dark"] .clear-btn {
-    background: #17223b !important;
-    border-color: #263659 !important;
-    color: #f1f5f9 !important;
+    background: #0B1120 !important;
+    border-color: #273449 !important;
+    color: #F9FAFB !important;
+}
+
+html[data-theme="dark"] .filter-bar input[type="text"]:focus,
+html[data-theme="dark"] .filter-bar select:focus,
+html[data-theme="dark"] .field input:focus {
+    border-color: #818CF8 !important;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22) !important;
 }
 
 html[data-theme="dark"] .filter-bar input[type="text"]::placeholder,
 html[data-theme="dark"] .field input::placeholder {
-    color: #64748b;
+    color: #9CA3AF;
+}
+
+html[data-theme="dark"] .view-link:hover,
+html[data-theme="dark"] .btn-view:hover,
+html[data-theme="dark"] .clear-btn:hover {
+    background: #818CF8 !important;
+    border-color: #818CF8 !important;
+    color: #F9FAFB !important;
 }
 
 html[data-theme="dark"] .step.done {
-    background: rgba(37, 99, 235, 0.24) !important;
-    border-color: #3b82f6 !important;
-    color: #93c5fd !important;
+    background: rgba(99, 102, 241, 0.2) !important;
+    border-color: #6366F1 !important;
+    color: #818CF8 !important;
 }
 
 html[data-theme="dark"] .product-media,
 html[data-theme="dark"] .item-thumb,
 html[data-theme="dark"] .cart-product-image,
 html[data-theme="dark"] .item-image img {
-    background: #f8fafc !important;
-    border-color: #1e2c4a !important;
+    background: #F9FAFB !important;
+    border-color: #273449 !important;
 }
 
 html[data-theme="dark"] .no-image {
-    background: #17223b !important;
-    color: #94a3b8 !important;
+    background: #0B1120 !important;
+    color: #9CA3AF !important;
 }
 
 html[data-theme="dark"] .product-footer,
 html[data-theme="dark"] .order-top,
 html[data-theme="dark"] .item-row {
-    border-color: #1e2c4a !important;
+    border-color: #273449 !important;
 }
 
 html[data-theme="dark"] .category {
-    background: rgba(59, 130, 246, 0.2) !important;
-    color: #93c5fd !important;
+    background: rgba(99, 102, 241, 0.2) !important;
+    color: #818CF8 !important;
 }
 
 html[data-theme="dark"] .stock {
@@ -205,11 +267,4 @@ html[data-theme="dark"] .stock {
 html[data-theme="dark"] .out-stock {
     background: rgba(239, 68, 68, 0.18) !important;
     color: #fca5a5 !important;
-}
-
-html[data-theme="dark"] .view-link:hover,
-html[data-theme="dark"] .btn-view:hover {
-    background: #2563eb !important;
-    border-color: #2563eb !important;
-    color: #ffffff !important;
 }
