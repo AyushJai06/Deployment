@@ -19,8 +19,12 @@ def checkout(request):
     if not cart:
         return redirect('cart_detail')
 
+    cart_ids = [int(pid) for pid in cart.keys() if str(pid).isdigit()]
+    if not cart_ids:
+        return redirect('cart_detail')
+
     products = Product.objects.filter(
-        id__in=cart.keys(),
+        id__in=cart_ids,
         available=True
     )
 
@@ -118,28 +122,26 @@ def checkout(request):
                     payment_method=payment_method
                 )
 
-                # Create order items
+                # Create order items and batch stock updates
+                order_items = []
+                updated_products = []
                 for item in cart_items:
-
-                    product = locked_products[
-                        item['product'].id
-                    ]
-
-                    OrderItem.objects.create(
-                        order=order,
-                        product=product,
-                        quantity=item['quantity'],
-                        price=product.price
-                    )
-
-                    # Reduce stock immediately for COD only
-                    if payment_method == 'COD':
-
-                        product.stock -= item['quantity']
-
-                        product.save(
-                            update_fields=['stock']
+                    product = locked_products[item['product'].id]
+                    order_items.append(
+                        OrderItem(
+                            order=order,
+                            product=product,
+                            quantity=item['quantity'],
+                            price=product.price,
                         )
+                    )
+                    if payment_method == 'COD':
+                        product.stock -= item['quantity']
+                        updated_products.append(product)
+
+                OrderItem.objects.bulk_create(order_items)
+                if updated_products:
+                    Product.objects.bulk_update(updated_products, ['stock'])
 
         except ValueError as error:
 
@@ -265,16 +267,19 @@ def my_orders(request):
                 _record_lookup_failure(request, session_failures, ip_failures)
                 error = 'No order found matching that Order ID and email.'
 
-    query = Q(id__in=allowed_orders)
-    if request.user.is_authenticated:
-        query |= Q(user=request.user)
+    if not allowed_orders and not request.user.is_authenticated:
+        orders = []
+    else:
+        query = Q(id__in=allowed_orders)
+        if request.user.is_authenticated:
+            query |= Q(user=request.user)
 
-    orders = (
-        Order.objects.filter(query)
-        .prefetch_related('items__product')
-        .order_by('-created_at')
-        .distinct()
-    )
+        orders = (
+            Order.objects.filter(query)
+            .prefetch_related('items__product')
+            .order_by('-created_at')
+            .distinct()
+        )
 
     order_cards = [
         {

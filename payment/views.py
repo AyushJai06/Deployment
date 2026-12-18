@@ -127,21 +127,26 @@ def stripe_webhook(request):
 
                         order = Order.objects.get(id=payment.order_id)
 
+                        items_by_product = {
+                            item.product_id: item
+                            for item in order.items.all()
+                        }
                         products = Product.objects.select_for_update().filter(
-                            orderitem__order=order
-                        ).distinct()
+                            id__in=items_by_product.keys()
+                        )
 
+                        updated_products = []
                         for product in products:
-
-                            order_item = order.items.get(product=product)
-
+                            order_item = items_by_product[product.id]
                             if product.stock < order_item.quantity:
                                 raise ValueError(
                                     f"Insufficient stock for {product.name}"
                                 )
-
                             product.stock -= order_item.quantity
-                            product.save(update_fields=['stock'])
+                            updated_products.append(product)
+
+                        if updated_products:
+                            Product.objects.bulk_update(updated_products, ['stock'])
 
                         payment.status = 'Success'
                         payment.stripe_payment_intent_id = (

@@ -31,10 +31,14 @@ def add_to_cart(request, product_id):
 def cart_detail(request):
 
     cart = request.session.get('cart', {})
+    cart_ids = [int(pid) for pid in cart.keys() if str(pid).isdigit()]
 
-    products = Product.objects.filter(
-        id__in=cart.keys(),
-        available=True
+    products = (
+        Product.objects.filter(id__in=cart_ids, available=True).only(
+            'id', 'name', 'price', 'image'
+        )
+        if cart_ids
+        else []
     )
 
     cart_items = []

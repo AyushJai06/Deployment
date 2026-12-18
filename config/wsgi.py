@@ -17,13 +17,25 @@ application = get_wsgi_application()
 
 if os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'):
     try:
-        from django.core.management import call_command
         from django.db import connection
-        from django.db.migrations.executor import MigrationExecutor
 
-        executor = MigrationExecutor(connection)
-        if executor.migration_plan(executor.loader.graph.leaf_nodes()):
-            call_command('migrate', interactive=False)
+        schema_ready = False
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute('SELECT 1 FROM store_mediafile LIMIT 1')
+                cursor.execute('SELECT user_id FROM orders_order LIMIT 1')
+                cursor.execute('SELECT 1 FROM axes_accessattempt LIMIT 1')
+            schema_ready = True
+        except Exception:
+            schema_ready = False
+
+        if not schema_ready:
+            from django.core.management import call_command
+            from django.db.migrations.executor import MigrationExecutor
+
+            executor = MigrationExecutor(connection)
+            if executor.migration_plan(executor.loader.graph.leaf_nodes()):
+                call_command('migrate', interactive=False)
     except Exception:
         pass
 

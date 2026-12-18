@@ -66,6 +66,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.gzip.GZipMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -106,6 +107,7 @@ if DATABASE_URL and dj_database_url is not None:
         'default': dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
+            conn_health_checks=True,
             ssl_require=True,
         )
     }
@@ -158,6 +160,10 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 WHITENOISE_USE_FINDERS = True
+if not DEBUG:
+    WHITENOISE_MAX_AGE = 31536000
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'

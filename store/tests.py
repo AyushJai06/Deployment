@@ -41,6 +41,13 @@ class StoreMediaAndStaticTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response['Content-Type'], 'image/png')
         self.assertEqual(response.content, png_bytes)
+        self.assertIn('ETag', response)
+
+        cached_resp = self.client.get(
+            product.image.url,
+            HTTP_IF_NONE_MATCH=response['ETag'],
+        )
+        self.assertEqual(cached_resp.status_code, 304)
 
     @override_settings(DEBUG=False)
     def test_admin_static_css_served_by_whitenoise(self):

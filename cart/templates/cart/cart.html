@@ -107,7 +107,9 @@
                 {% if item.product.image %}
                     <img src="{{ item.product.image.url }}"
                          alt="{{ item.product.name }}"
-                         class="cart-product-image">
+                         class="cart-product-image"
+                         loading="lazy"
+                         decoding="async">
                 {% else %}
                     <div class="cart-product-image">
                         No Image

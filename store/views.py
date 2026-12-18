@@ -69,20 +69,48 @@ def product_detail(request, product_id):
     })
 
 
+def _media_response(data, content_type, etag):
+    response = HttpResponse(data, content_type=content_type)
+    response['ETag'] = etag
+    response['Cache-Control'] = 'public, max-age=604800, stale-while-revalidate=86400'
+    return response
+
+
+def _not_modified_response(etag):
+    response = HttpResponse(status=304)
+    response['ETag'] = etag
+    response['Cache-Control'] = 'public, max-age=604800, stale-while-revalidate=86400'
+    return response
+
+
 def serve_media(request, path):
     normalized = path.replace('\\', '/').lstrip('/')
-    media = MediaFile.objects.filter(name=normalized).first()
-    if media is not None:
-        response = HttpResponse(bytes(media.data), content_type=media.content_type)
-        response['Cache-Control'] = 'public, max-age=86400'
-        return response
+    if_none_match = request.META.get('HTTP_IF_NONE_MATCH')
+
+    meta = (
+        MediaFile.objects.filter(name=normalized)
+        .values('id', 'content_type', 'updated_at')
+        .first()
+    )
+    if meta is not None:
+        etag = f'"{meta["id"]}-{int(meta["updated_at"].timestamp())}"'
+        if if_none_match == etag:
+            return _not_modified_response(etag)
+        data = (
+            MediaFile.objects.filter(id=meta['id'])
+            .values_list('data', flat=True)
+            .first()
+        )
+        return _media_response(bytes(data), meta['content_type'], etag)
 
     media_root = Path(settings.MEDIA_ROOT).resolve()
     candidate = (media_root / normalized).resolve()
     if media_root in candidate.parents and candidate.is_file():
+        stat = candidate.stat()
+        etag = f'"fs-{stat.st_size}-{stat.st_mtime_ns}"'
+        if if_none_match == etag:
+            return _not_modified_response(etag)
         content_type = mimetypes.guess_type(str(candidate))[0] or 'application/octet-stream'
-        response = HttpResponse(candidate.read_bytes(), content_type=content_type)
-        response['Cache-Control'] = 'public, max-age=86400'
-        return response
+        return _media_response(candidate.read_bytes(), content_type, etag)
 
     raise Http404("Media file not found.")
