@@ -1,10 +1,15 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ product.name }} | OnStore</title>
+    <script>try{if(localStorage.getItem('onstore-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <script defer src="{% static 'js/theme.js' %}"></script>
 
     <style>
         body {
@@ -76,8 +81,12 @@
 
 <body>
 
-    <nav>
+    <nav style="display:flex; justify-content:space-between; align-items:center;">
         <a href="/">OnStore.</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light theme">
+            <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+            <span id="theme-label">Dark</span>
+        </button>
     </nav>
 
     <div class="container">

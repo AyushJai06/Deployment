@@ -1,0 +1,215 @@
+/* Theme toggle button (light + dark) */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    background: #f1f5f9;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+
+/* Dark theme (dark grey background & elevated charcoal cards) */
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.1), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.1), transparent 34%),
+        #1e2025 !important;
+    color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] nav {
+    background: rgba(30, 32, 37, 0.88) !important;
+    border-bottom-color: #383c46 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-theme="dark"] .nav-links a,
+html[data-theme="dark"] .nav-btn {
+    color: #d4d4d8 !important;
+}
+
+html[data-theme="dark"] .nav-links a:hover,
+html[data-theme="dark"] .nav-btn:hover,
+html[data-theme="dark"] .nav-links a.active {
+    color: #93c5fd !important;
+    background: rgba(59, 130, 246, 0.16) !important;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    background: #2c3038;
+    border-color: #424752;
+    color: #fde68a;
+}
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: #383d47;
+    color: #fef3c7;
+}
+
+html[data-theme="dark"] .cart-link {
+    background: #2c3038 !important;
+    border-color: #424752 !important;
+    color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .cart-count {
+    border-color: #272a30 !important;
+}
+
+html[data-theme="dark"] .filter-bar,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .why-us,
+html[data-theme="dark"] footer,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .empty-orders,
+html[data-theme="dark"] .product-count-badge,
+html[data-theme="dark"] .count-badge,
+html[data-theme="dark"] .category-pill:not(.active),
+html[data-theme="dark"] .container,
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .cart-item,
+html[data-theme="dark"] .checkout-item {
+    background: #272a30 !important;
+    border-color: #383c46 !important;
+    color: #f3f4f6 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-theme="dark"] .summary {
+    background: #2e323a !important;
+    border: 1px solid #3f4451 !important;
+}
+
+html[data-theme="dark"] .hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.25), transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.16), transparent 40%),
+        linear-gradient(135deg, #242834 0%, #2b3040 55%, #242936 100%) !important;
+    border-color: #3c4252 !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .hero-badge,
+html[data-theme="dark"] .hero-image,
+html[data-theme="dark"] .feature-icon {
+    background: #31353d !important;
+    border-color: #424752 !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .products h2,
+html[data-theme="dark"] .why-us h2,
+html[data-theme="dark"] .page-header h1,
+html[data-theme="dark"] .page-head h1,
+html[data-theme="dark"] .product-info h3 a,
+html[data-theme="dark"] .item-meta a,
+html[data-theme="dark"] .price,
+html[data-theme="dark"] .details h1,
+html[data-theme="dark"] .container h1 {
+    color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .product-subtitle,
+html[data-theme="dark"] .section-subtitle,
+html[data-theme="dark"] .description,
+html[data-theme="dark"] .feature-card p,
+html[data-theme="dark"] .page-header p,
+html[data-theme="dark"] .page-head p,
+html[data-theme="dark"] footer p,
+html[data-theme="dark"] .meta-box small,
+html[data-theme="dark"] .item-meta small,
+html[data-theme="dark"] .item-details p,
+html[data-theme="dark"] .subtitle {
+    color: #a1a1aa !important;
+}
+
+html[data-theme="dark"] .filter-bar input[type="text"],
+html[data-theme="dark"] .filter-bar select,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] input[type="tel"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .meta-box,
+html[data-theme="dark"] .step:not(.current):not(.done),
+html[data-theme="dark"] .view-link,
+html[data-theme="dark"] .btn-view,
+html[data-theme="dark"] .clear-btn {
+    background: #31353d !important;
+    border-color: #424752 !important;
+    color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .filter-bar input[type="text"]::placeholder,
+html[data-theme="dark"] .field input::placeholder {
+    color: #9ca3af;
+}
+
+html[data-theme="dark"] .step.done {
+    background: rgba(37, 99, 235, 0.2) !important;
+    border-color: #3b82f6 !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .product-media,
+html[data-theme="dark"] .item-thumb,
+html[data-theme="dark"] .cart-product-image,
+html[data-theme="dark"] .item-image img {
+    background: #f4f5f7 !important;
+    border-color: #383c46 !important;
+}
+
+html[data-theme="dark"] .no-image {
+    background: #31353d !important;
+    color: #a1a1aa !important;
+}
+
+html[data-theme="dark"] .product-footer,
+html[data-theme="dark"] .order-top,
+html[data-theme="dark"] .item-row {
+    border-color: #383c46 !important;
+}
+
+html[data-theme="dark"] .category {
+    background: rgba(59, 130, 246, 0.2) !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .stock {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .out-stock {
+    background: rgba(239, 68, 68, 0.18) !important;
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .view-link:hover,
+html[data-theme="dark"] .btn-view:hover {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+}
