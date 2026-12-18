@@ -610,8 +610,9 @@
 
         .product-grid {
             display: grid;
+            grid-template-rows: repeat(2, 1fr);
             grid-auto-flow: column;
-            grid-auto-columns: calc((100% - 78px) / 4);
+            grid-auto-columns: calc((100% - 26px) / 2);
             gap: 26px;
             overflow-x: auto;
             scroll-behavior: smooth;
@@ -943,6 +944,7 @@
 
         @media (max-width: 560px) {
             .product-grid {
+                grid-template-rows: none;
                 grid-auto-columns: 100%;
             }
 

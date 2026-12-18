@@ -9,10 +9,12 @@
             return;
         }
 
-        function visibleCount() {
-            if (window.innerWidth <= 560) return 1;
-            if (window.innerWidth <= 1050) return 2;
-            return 4;
+        function colsPerSlide() {
+            return window.innerWidth <= 560 ? 1 : 2;
+        }
+
+        function itemsPerSlide() {
+            return window.innerWidth <= 560 ? 1 : 4;
         }
 
         function getCardStep() {
@@ -20,12 +22,12 @@
             if (!card) return track.clientWidth;
             var style = window.getComputedStyle(track);
             var gap = parseFloat(style.columnGap || style.gap || '26') || 26;
-            return (card.getBoundingClientRect().width + gap) * visibleCount();
+            return (card.getBoundingClientRect().width + gap) * colsPerSlide();
         }
 
         function pageCount() {
             var total = track.querySelectorAll('.product-card').length;
-            return Math.max(1, Math.ceil(total / visibleCount()));
+            return Math.max(1, Math.ceil(total / itemsPerSlide()));
         }
 
         function currentPage() {
