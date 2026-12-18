@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from datetime import timedelta
 from pathlib import Path
 import os
+import sys
 from dotenv import load_dotenv
 
 try:
@@ -102,7 +103,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASE_URL = os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+RUNNING_TESTS = len(sys.argv) > 1 and sys.argv[1] == 'test'
+DATABASE_URL = None if RUNNING_TESTS else (
+    os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+)
 if DATABASE_URL and dj_database_url is not None:
     DATABASES = {
         'default': dj_database_url.parse(

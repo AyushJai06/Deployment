@@ -63,9 +63,11 @@ class StoreMediaAndStaticTests(TestCase):
     def test_theme_assets_served_and_toggle_rendered(self):
         css_resp = self.client.get('/static/css/theme.css')
         js_resp = self.client.get('/static/js/theme.js')
+        slider_resp = self.client.get('/static/js/slider.js')
         home_resp = self.client.get('/')
         self.assertEqual(css_resp.status_code, 200)
         self.assertEqual(js_resp.status_code, 200)
+        self.assertEqual(slider_resp.status_code, 200)
         self.assertEqual(home_resp.status_code, 200)
         self.assertContains(home_resp, 'id="theme-toggle"')
         self.assertIn('Content-Security-Policy-Report-Only', home_resp)

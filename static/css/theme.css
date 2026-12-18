@@ -87,6 +87,8 @@ html[data-theme="dark"] .empty,
 html[data-theme="dark"] .empty-orders,
 html[data-theme="dark"] .product-count-badge,
 html[data-theme="dark"] .count-badge,
+html[data-theme="dark"] .slider-btn,
+html[data-theme="dark"] .view-all-link,
 html[data-theme="dark"] .category-pill:not(.active),
 html[data-theme="dark"] .container,
 html[data-theme="dark"] .box,
@@ -236,10 +238,20 @@ html[data-theme="dark"] .field input::placeholder {
 
 html[data-theme="dark"] .view-link:hover,
 html[data-theme="dark"] .btn-view:hover,
-html[data-theme="dark"] .clear-btn:hover {
+html[data-theme="dark"] .clear-btn:hover,
+html[data-theme="dark"] .slider-btn:hover:not(:disabled),
+html[data-theme="dark"] .view-all-link:hover {
     background: #818CF8 !important;
     border-color: #818CF8 !important;
     color: #F9FAFB !important;
+}
+
+html[data-theme="dark"] .slider-dot {
+    background: #273449 !important;
+}
+
+html[data-theme="dark"] .slider-dot.active {
+    background: #6366F1 !important;
 }
 
 html[data-theme="dark"] .step.done {
