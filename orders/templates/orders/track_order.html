@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | OnStore</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --bg: #f6f8fc;
+            --surface: #ffffff;
+            --surface-soft: #f1f5f9;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --primary: #2563eb;
+            --accent: #4f46e5;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a, .nav-btn {
+            text-decoration: none;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+        }
+
+        .nav-links a:hover, .nav-btn:hover, .nav-links a.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cart-link {
+            position: relative;
+            font-size: 21px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0 !important;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 50% !important;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 999px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .tracker-wrap {
+            width: 90%;
+            max-width: 820px;
+            margin: 40px auto 60px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .lookup-form {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .field input:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        .track-btn {
+            font-family: inherit;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .recent-orders {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .recent-pill {
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 26px;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .status-badge.cancelled {
+            background: #fef2f2;
+            color: var(--danger);
+        }
+
+        .status-badge.delivered {
+            background: #ecfdf5;
+            color: var(--success);
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 16px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--muted);
+        }
+
+        .step.done {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: var(--primary);
+        }
+
+        .step.current {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: transparent;
+            color: white;
+        }
+
+        .step i {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .step span {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .meta-box {
+            padding: 14px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+        }
+
+        .meta-box small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-top: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        @media (max-width: 720px) {
+            .lookup-form { grid-template-columns: 1fr; }
+            .timeline { grid-template-columns: repeat(2, 1fr); }
+            .meta-grid { grid-template-columns: 1fr; }
+            .tracker-wrap { width: 94%; }
+            .card { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">OnStore.</a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'product_list' %}">Products</a>
+            <a href="{% url 'track_order' %}" class="active">Track Order</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}">My Account</a>
+                <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-btn">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+
+            <a href="{% url 'cart_detail' %}" class="cart-link" aria-label="Shopping Cart">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-count">{{ cart_count }}</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="tracker-wrap">
+        <div class="card">
+            <h1><i class="bi bi-truck" style="color:var(--primary);"></i> Track Your Order</h1>
+            <p class="subtitle">Enter your Order ID and the email address used at checkout to check live order progress.</p>
+
+            <form method="POST" action="{% url 'track_order' %}" class="lookup-form">
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="order_id">Order ID</label>
+                    <input id="order_id"
+                           type="text"
+                           name="order_id"
+                           value="{{ order_id_input }}"
+                           placeholder="e.g. 12"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Checkout Email</label>
+                    <input id="email"
+                           type="email"
+                           name="email"
+                           value="{{ email_input }}"
+                           placeholder="you@example.com"
+                           required>
+                </div>
+
+                <button type="submit" class="track-btn">
+                    <i class="bi bi-search"></i> Track Order
+                </button>
+            </form>
+
+            {% if error %}
+                <div class="error-box">{{ error }}</div>
+            {% endif %}
+
+            {% if recent_order_ids %}
+                <div class="recent-orders">
+                    <span>Your recent orders:</span>
+                    {% for oid in recent_order_ids %}
+                        <a href="{% url 'track_order' %}?order_id={{ oid }}" class="recent-pill">Order #{{ oid }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if order %}
+            <div class="card">
+                <div class="order-top">
+                    <div>
+                        <h2 style="font-size:22px; font-weight:800;">Order #{{ order.id }}</h2>
+                        <p style="color:var(--muted); font-size:13px;">Placed on {{ order.created_at|date:"M d, Y, h:i A" }}</p>
+                    </div>
+                    <span class="status-badge {% if order.status == 'Cancelled' %}cancelled{% elif order.status == 'Delivered' %}delivered{% endif %}">
+                        {{ order.status }}
+                    </span>
+                </div>
+
+                {% if order.status == 'Cancelled' %}
+                    <div class="error-box" style="margin-top:0; margin-bottom:24px;">
+                        <i class="bi bi-x-circle"></i> This order has been cancelled.
+                    </div>
+                {% else %}
+                    <div class="timeline">
+                        {% for step_name in timeline %}
+                            <div class="step {% if forloop.counter0 < current_step_index %}done{% elif forloop.counter0 == current_step_index %}current{% endif %}">
+                                {% if step_name == 'Pending' %}
+                                    <i class="bi bi-receipt"></i>
+                                {% elif step_name == 'Confirmed' %}
+                                    <i class="bi bi-check2-circle"></i>
+                                {% elif step_name == 'Shipped' %}
+                                    <i class="bi bi-truck"></i>
+                                {% else %}
+                                    <i class="bi bi-box-seam"></i>
+                                {% endif %}
+                                <span>{{ step_name }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="meta-grid">
+                    <div class="meta-box">
+                        <small>Customer</small>
+                        <strong>{{ order.customer_name }}</strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Total Amount</small>
+                        <strong>₹{{ order.total_amount }}</strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Payment Method</small>
+                        <strong>{{ order.get_payment_method_display }}</strong>
+                    </div>
+                    <div class="meta-box">
+                        <small>Destination</small>
+                        <strong>{{ order.city }}, {{ order.state }} - {{ order.pincode }}</strong>
+                    </div>
+                </div>
+
+                <h3 style="font-size:16px; margin-bottom:10px;">Items</h3>
+                {% for item in order.items.all %}
+                    <div class="item-row">
+                        <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                        <strong>₹{{ item.price }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </main>
+
+</body>
+</html>

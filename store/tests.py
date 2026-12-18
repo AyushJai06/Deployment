@@ -84,3 +84,8 @@ class StoreSearchAndCategoryFilterTests(TestCase):
         response = self.client.get('/?category=abc')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(set(response.context['products']), {self.sofa, self.lamp})
+
+    def test_product_list_page_supports_sorting(self):
+        response = self.client.get('/products/?sort=price_asc')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context['products']), [self.lamp, self.sofa])

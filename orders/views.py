@@ -190,3 +190,54 @@ def order_success(request, order_id):
     return render(request, 'orders/success.html', {
         'order': order
     })
+
+
+ORDER_TIMELINE = ['Pending', 'Confirmed', 'Shipped', 'Delivered']
+
+
+def track_order(request):
+    order = None
+    error = None
+    order_id_input = ''
+    email_input = ''
+    allowed_orders = request.session.get('allowed_order_ids', [])
+
+    if request.method == 'POST':
+        order_id_input = request.POST.get('order_id', '').strip().lstrip('#')
+        email_input = request.POST.get('email', '').strip()
+
+        if not order_id_input.isdigit() or not email_input:
+            error = 'Please enter a valid Order ID and the checkout email address.'
+        else:
+            order = (
+                Order.objects.filter(id=int(order_id_input), email__iexact=email_input)
+                .prefetch_related('items__product')
+                .first()
+            )
+            if not order:
+                error = 'No order found matching that Order ID and email.'
+    else:
+        raw_id = request.GET.get('order_id', '').strip().lstrip('#')
+        if raw_id.isdigit():
+            order_id_input = raw_id
+            requested_id = int(raw_id)
+            if request.user.is_staff or requested_id in allowed_orders:
+                order = (
+                    Order.objects.filter(id=requested_id)
+                    .prefetch_related('items__product')
+                    .first()
+                )
+
+    current_step_index = -1
+    if order and order.status in ORDER_TIMELINE:
+        current_step_index = ORDER_TIMELINE.index(order.status)
+
+    return render(request, 'orders/track_order.html', {
+        'order': order,
+        'error': error,
+        'order_id_input': order_id_input,
+        'email_input': email_input,
+        'timeline': ORDER_TIMELINE,
+        'current_step_index': current_step_index,
+        'recent_order_ids': list(reversed(allowed_orders)),
+    })

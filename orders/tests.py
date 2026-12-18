@@ -51,3 +51,41 @@ class OrderCheckoutTests(TestCase):
         other_client = Client()
         blocked_resp = other_client.get(reverse('order_success', args=[order.id]))
         self.assertEqual(blocked_resp.status_code, 404)
+
+    def test_track_order_requires_matching_email_or_session_ownership(self):
+        order = Order.objects.create(
+            customer_name='Jane Doe',
+            email='jane@example.com',
+            phone='9876543210',
+            address='123 Main St',
+            city='Mumbai',
+            state='MH',
+            pincode='400001',
+            total_amount=Decimal('12000.00'),
+            payment_method='COD',
+            status='Shipped',
+        )
+
+        # Wrong email is rejected
+        wrong_resp = self.client.post(
+            reverse('track_order'),
+            {'order_id': str(order.id), 'email': 'wrong@example.com'},
+        )
+        self.assertEqual(wrong_resp.status_code, 200)
+        self.assertIsNone(wrong_resp.context['order'])
+        self.assertIsNotNone(wrong_resp.context['error'])
+
+        # Matching order ID + email succeeds
+        ok_resp = self.client.post(
+            reverse('track_order'),
+            {'order_id': str(order.id), 'email': 'JANE@example.com'},
+        )
+        self.assertEqual(ok_resp.status_code, 200)
+        self.assertEqual(ok_resp.context['order'], order)
+        self.assertEqual(ok_resp.context['current_step_index'], 2)
+
+        # Separate session cannot bypass via GET ?order_id=...
+        other_client = Client()
+        get_blocked = other_client.get(reverse('track_order') + f'?order_id={order.id}')
+        self.assertEqual(get_blocked.status_code, 200)
+        self.assertIsNone(get_blocked.context['order'])

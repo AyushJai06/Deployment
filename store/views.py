@@ -8,14 +8,25 @@ from django.shortcuts import render, get_object_or_404
 from .models import Category, MediaFile, Product
 
 
-def home(request):
+SORT_OPTIONS = {
+    'newest': '-created_at',
+    'price_asc': 'price',
+    'price_desc': '-price',
+    'name': 'name',
+}
+
+
+def _get_filtered_products(request):
     categories = Category.objects.order_by('name')
     selected_category = request.GET.get('category', '').strip()
     search_query = request.GET.get('q', '').strip()
+    sort = request.GET.get('sort', 'newest').strip()
+    if sort not in SORT_OPTIONS:
+        sort = 'newest'
 
     products = Product.objects.filter(
         available=True
-    ).select_related('category').order_by('-created_at')
+    ).select_related('category').order_by(SORT_OPTIONS[sort])
 
     selected_category_id = None
     if selected_category.isdigit():
@@ -29,12 +40,21 @@ def home(request):
             | Q(category__name__icontains=search_query)
         )
 
-    return render(request, 'home.html', {
+    return {
         'products': products,
         'categories': categories,
         'selected_category': selected_category_id,
         'search_query': search_query,
-    })
+        'sort': sort,
+    }
+
+
+def home(request):
+    return render(request, 'home.html', _get_filtered_products(request))
+
+
+def product_list(request):
+    return render(request, 'store/product_list.html', _get_filtered_products(request))
 
 
 def product_detail(request, product_id):
