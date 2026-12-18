@@ -19,8 +19,10 @@ if os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'):
     try:
         from django.core.management import call_command
         from django.db import connection
+        from django.db.migrations.executor import MigrationExecutor
 
-        if 'store_mediafile' not in connection.introspection.table_names():
+        executor = MigrationExecutor(connection)
+        if executor.migration_plan(executor.loader.graph.leaf_nodes()):
             call_command('migrate', interactive=False)
     except Exception:
         pass

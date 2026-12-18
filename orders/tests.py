@@ -1,4 +1,5 @@
 from decimal import Decimal
+from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from django.urls import reverse
 from store.models import Category, Product
@@ -52,10 +53,12 @@ class OrderCheckoutTests(TestCase):
         blocked_resp = other_client.get(reverse('order_success', args=[order.id]))
         self.assertEqual(blocked_resp.status_code, 404)
 
-    def test_track_order_requires_matching_email_or_session_ownership(self):
-        order = Order.objects.create(
-            customer_name='Jane Doe',
-            email='jane@example.com',
+    def test_my_orders_shows_user_orders_and_email_lookup(self):
+        buyer = User.objects.create_user(username='buyer', password='pw-secret-123')
+        user_order = Order.objects.create(
+            user=buyer,
+            customer_name='Buyer One',
+            email='buyer@example.com',
             phone='9876543210',
             address='123 Main St',
             city='Mumbai',
@@ -65,27 +68,48 @@ class OrderCheckoutTests(TestCase):
             payment_method='COD',
             status='Shipped',
         )
+        guest_order = Order.objects.create(
+            customer_name='Guest Two',
+            email='guest@example.com',
+            phone='9876543211',
+            address='456 Side St',
+            city='Pune',
+            state='MH',
+            pincode='411001',
+            total_amount=Decimal('500.00'),
+            payment_method='COD',
+            status='Confirmed',
+        )
 
-        # Wrong email is rejected
-        wrong_resp = self.client.post(
-            reverse('track_order'),
-            {'order_id': str(order.id), 'email': 'wrong@example.com'},
+        # Logged-in user automatically sees their own orders and status
+        self.client.force_login(buyer)
+        resp = self.client.get(reverse('my_orders'))
+        self.assertEqual(resp.status_code, 200)
+        cards = resp.context['order_cards']
+        self.assertEqual([c['order'] for c in cards], [user_order])
+        self.assertEqual(cards[0]['step_index'], 2)
+
+        # Separate guest session does not see user_order, rejects wrong email, unlocks matching email
+        guest_client = Client()
+        wrong_resp = guest_client.post(
+            reverse('my_orders'),
+            {'order_id': str(guest_order.id), 'email': 'wrong@example.com'},
         )
         self.assertEqual(wrong_resp.status_code, 200)
-        self.assertIsNone(wrong_resp.context['order'])
+        self.assertEqual(wrong_resp.context['order_cards'], [])
         self.assertIsNotNone(wrong_resp.context['error'])
 
-        # Matching order ID + email succeeds
-        ok_resp = self.client.post(
-            reverse('track_order'),
-            {'order_id': str(order.id), 'email': 'JANE@example.com'},
+        ok_resp = guest_client.post(
+            reverse('my_orders'),
+            {'order_id': str(guest_order.id), 'email': 'GUEST@example.com'},
         )
         self.assertEqual(ok_resp.status_code, 200)
-        self.assertEqual(ok_resp.context['order'], order)
-        self.assertEqual(ok_resp.context['current_step_index'], 2)
+        self.assertEqual(
+            [c['order'] for c in ok_resp.context['order_cards']],
+            [guest_order],
+        )
+        self.assertEqual(ok_resp.context['order_cards'][0]['step_index'], 1)
 
-        # Separate session cannot bypass via GET ?order_id=...
-        other_client = Client()
-        get_blocked = other_client.get(reverse('track_order') + f'?order_id={order.id}')
-        self.assertEqual(get_blocked.status_code, 200)
-        self.assertIsNone(get_blocked.context['order'])
+        # Legacy /orders/track/ redirects to /orders/my-orders/
+        redirect_resp = guest_client.get(reverse('track_order'))
+        self.assertRedirects(redirect_resp, reverse('my_orders'))

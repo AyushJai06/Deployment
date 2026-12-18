@@ -11,6 +11,7 @@
     <p>Email: {{ request.user.email|default:"Not provided" }}</p>
 
     <a href="/">Continue Shopping</a>
+    <a href="{% url 'my_orders' %}" style="margin-left:12px;">My Orders</a>
 
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}

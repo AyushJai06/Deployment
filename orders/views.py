@@ -2,6 +2,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404
 from django.db import transaction
+from django.db.models import Q
 from decimal import Decimal
 
 from .models import Order, OrderItem
@@ -103,6 +104,7 @@ def checkout(request):
 
                 # Create order
                 order = Order.objects.create(
+                    user=request.user if request.user.is_authenticated else None,
                     customer_name=name,
                     email=email,
                     phone=phone,
@@ -184,7 +186,8 @@ def order_success(request, order_id):
     )
 
     allowed_orders = request.session.get('allowed_order_ids', [])
-    if not (request.user.is_staff or order.id in allowed_orders):
+    is_owner = request.user.is_authenticated and order.user_id == request.user.id
+    if not (request.user.is_staff or is_owner or order.id in allowed_orders):
         raise Http404("Order not found.")
 
     return render(request, 'orders/success.html', {
@@ -195,12 +198,11 @@ def order_success(request, order_id):
 ORDER_TIMELINE = ['Pending', 'Confirmed', 'Shipped', 'Delivered']
 
 
-def track_order(request):
-    order = None
+def my_orders(request):
     error = None
     order_id_input = ''
     email_input = ''
-    allowed_orders = request.session.get('allowed_order_ids', [])
+    allowed_orders = list(request.session.get('allowed_order_ids', []))
 
     if request.method == 'POST':
         order_id_input = request.POST.get('order_id', '').strip().lstrip('#')
@@ -209,35 +211,47 @@ def track_order(request):
         if not order_id_input.isdigit() or not email_input:
             error = 'Please enter a valid Order ID and the checkout email address.'
         else:
-            order = (
-                Order.objects.filter(id=int(order_id_input), email__iexact=email_input)
-                .prefetch_related('items__product')
-                .first()
-            )
-            if not order:
+            found_order = Order.objects.filter(
+                id=int(order_id_input),
+                email__iexact=email_input,
+            ).first()
+            if found_order:
+                if found_order.id not in allowed_orders:
+                    allowed_orders.append(found_order.id)
+                    request.session['allowed_order_ids'] = allowed_orders
+                    request.session.modified = True
+            else:
                 error = 'No order found matching that Order ID and email.'
-    else:
-        raw_id = request.GET.get('order_id', '').strip().lstrip('#')
-        if raw_id.isdigit():
-            order_id_input = raw_id
-            requested_id = int(raw_id)
-            if request.user.is_staff or requested_id in allowed_orders:
-                order = (
-                    Order.objects.filter(id=requested_id)
-                    .prefetch_related('items__product')
-                    .first()
-                )
 
-    current_step_index = -1
-    if order and order.status in ORDER_TIMELINE:
-        current_step_index = ORDER_TIMELINE.index(order.status)
+    query = Q(id__in=allowed_orders)
+    if request.user.is_authenticated:
+        query |= Q(user=request.user)
 
-    return render(request, 'orders/track_order.html', {
-        'order': order,
+    orders = (
+        Order.objects.filter(query)
+        .prefetch_related('items__product')
+        .order_by('-created_at')
+        .distinct()
+    )
+
+    order_cards = [
+        {
+            'order': order,
+            'step_index': ORDER_TIMELINE.index(order.status)
+            if order.status in ORDER_TIMELINE
+            else -1,
+        }
+        for order in orders
+    ]
+
+    return render(request, 'orders/my_orders.html', {
+        'order_cards': order_cards,
         'error': error,
         'order_id_input': order_id_input,
         'email_input': email_input,
         'timeline': ORDER_TIMELINE,
-        'current_step_index': current_step_index,
-        'recent_order_ids': list(reversed(allowed_orders)),
     })
+
+
+def track_order(request):
+    return redirect('my_orders')
