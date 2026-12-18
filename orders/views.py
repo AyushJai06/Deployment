@@ -1,5 +1,6 @@
 
 import time
+from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import Http404
@@ -12,6 +13,7 @@ from store.models import Product
 from payment.views import create_checkout_session
 
 
+@login_required
 def checkout(request):
 
     cart = request.session.get('cart', {})
@@ -182,6 +184,7 @@ def checkout(request):
     })
 
 
+@login_required
 def order_success(request, order_id):
 
     order = get_object_or_404(
@@ -236,6 +239,7 @@ def _record_lookup_failure(request, session_failures, ip_failures):
     cache.set(_lookup_rate_key(request), ip_failures, timeout=LOOKUP_WINDOW_SECONDS)
 
 
+@login_required
 def my_orders(request):
     error = None
     order_id_input = ''

@@ -604,12 +604,18 @@
                         <div class="card-actions">
                             <a href="{% url 'product_detail' product.id %}" class="btn-view">Details</a>
                             {% if product.stock > 0 %}
-                                <form method="POST" action="{% url 'add_to_cart' product.id %}">
-                                    {% csrf_token %}
-                                    <button type="submit" class="btn-cart">
-                                        <i class="bi bi-cart-plus"></i> Add
-                                    </button>
-                                </form>
+                                {% if user.is_authenticated %}
+                                    <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-cart">
+                                            <i class="bi bi-cart-plus"></i> Add
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" class="btn-cart" style="flex:1;">
+                                        <i class="bi bi-box-arrow-in-right"></i> Login
+                                    </a>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>

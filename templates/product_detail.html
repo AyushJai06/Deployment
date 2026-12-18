@@ -111,16 +111,23 @@
             <p>Available stock: {{ product.stock }}</p>
 
             {% if product.stock > 0 %}
-                <form method="POST"
-                action="{% url 'add_to_cart' product.id %}">
+                {% if user.is_authenticated %}
+                    <form method="POST"
+                    action="{% url 'add_to_cart' product.id %}">
 
-                         {% csrf_token %}
+                             {% csrf_token %}
 
-                        <button type="submit">
-                        Add to Cart
-                        </button>
+                            <button type="submit">
+                            Add to Cart
+                            </button>
 
-                </form>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"
+                       style="display:inline-block; background:#2563eb; color:white; text-decoration:none; padding:14px 25px; border-radius:6px; font-weight:bold;">
+                        Login to Add to Cart
+                    </a>
+                {% endif %}
                 
             {% else %}
                 <button disabled>Out of Stock</button>

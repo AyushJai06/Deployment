@@ -1,5 +1,6 @@
 from decimal import Decimal
 from unittest.mock import patch
+from django.contrib.auth.models import User
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from orders.models import Order, OrderItem
@@ -9,6 +10,10 @@ from .models import Payment
 
 class PaymentTests(TestCase):
     def setUp(self):
+        self.user = User.objects.create_user(
+            username='paybuyer',
+            password='pw-secret-123',
+        )
         self.category = Category.objects.create(name='Decor')
         self.product = Product.objects.create(
             category=self.category,
@@ -41,7 +46,12 @@ class PaymentTests(TestCase):
             amount=Decimal('3000.00'),
         )
 
+    def test_payment_pages_require_login(self):
+        resp = self.client.get(reverse('payment_success'))
+        self.assertRedirects(resp, f"{reverse('login')}?next={reverse('payment_success')}")
+
     def test_payment_success_clears_cart(self):
+        self.client.force_login(self.user)
         session = self.client.session
         session['cart'] = {str(self.product.id): 1}
         session['pending_order_id'] = self.order.id
@@ -93,6 +103,7 @@ class PaymentTests(TestCase):
         self.assertEqual(self.product.stock, 3)
 
     def test_create_checkout_session_blocks_unauthorized_and_already_paid(self):
+        self.client.force_login(self.user)
         session = self.client.session
         session['pending_order_id'] = self.order.id
         session.save()
@@ -111,6 +122,7 @@ class PaymentTests(TestCase):
         self.assertEqual(resp_ineligible.status_code, 400)
 
     def test_payment_success_hides_unowned_payment_and_order(self):
+        self.client.force_login(self.user)
         resp = self.client.get(reverse('payment_success') + '?session_id=cs_test_123')
         self.assertEqual(resp.status_code, 200)
         self.assertIsNone(resp.context['order'])

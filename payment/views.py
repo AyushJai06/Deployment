@@ -1,5 +1,6 @@
 
 import stripe
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from django.conf import settings
@@ -14,6 +15,7 @@ from .models import Payment
 
 
 
+@login_required
 @require_POST
 def create_checkout_session(request):
 
@@ -170,6 +172,7 @@ def stripe_webhook(request):
     return HttpResponse(status=200)
 
 
+@login_required
 def payment_success(request):
     request.session['cart'] = {}
     request.session.pop('pending_order_id', None)
@@ -197,5 +200,6 @@ def payment_success(request):
     })
 
 
+@login_required
 def payment_cancel(request):
     return render(request, 'payment/cancel.html')

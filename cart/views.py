@@ -1,11 +1,16 @@
 
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 from store.models import Product
 
 
 @require_POST
 def add_to_cart(request, product_id):
+    if not request.user.is_authenticated:
+        product_url = reverse('product_detail', args=[product_id])
+        return redirect(f"{reverse('login')}?next={product_url}")
 
     product = get_object_or_404(
         Product,
@@ -28,6 +33,7 @@ def add_to_cart(request, product_id):
     return redirect('cart_detail')
 
 
+@login_required
 def cart_detail(request):
 
     cart = request.session.get('cart', {})
@@ -64,6 +70,7 @@ def cart_detail(request):
     })
 
 
+@login_required
 @require_POST
 def remove_from_cart(request, product_id):
 
@@ -79,6 +86,7 @@ def remove_from_cart(request, product_id):
 
     return redirect('cart_detail')
 
+@login_required
 @require_POST
 def update_quantity(request, product_id, action):
 
