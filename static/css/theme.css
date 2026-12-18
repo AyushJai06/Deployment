@@ -171,6 +171,7 @@ html[data-theme="dark"] .category-pill.active,
 html[data-theme="dark"] .step.current,
 html[data-theme="dark"] .empty-orders a,
 html[data-theme="dark"] .shopping-banner a,
+html[data-theme="dark"] .continue-btn,
 html[data-theme="dark"] button[type="submit"]:not(.nav-btn):not(.theme-toggle):not(.remove) {
     background: #6366F1 !important;
     border-color: #6366F1 !important;
@@ -184,6 +185,7 @@ html[data-theme="dark"] .btn-cart:hover,
 html[data-theme="dark"] .lookup-btn:hover,
 html[data-theme="dark"] .empty-orders a:hover,
 html[data-theme="dark"] .shopping-banner a:hover,
+html[data-theme="dark"] .continue-btn:hover,
 html[data-theme="dark"] button[type="submit"]:not(.nav-btn):not(.theme-toggle):not(.remove):hover {
     background: #818CF8 !important;
     border-color: #818CF8 !important;
