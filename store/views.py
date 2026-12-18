@@ -2,18 +2,38 @@
 import mimetypes
 from pathlib import Path
 from django.conf import settings
+from django.db.models import Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import render, get_object_or_404
-from .models import MediaFile, Product
+from .models import Category, MediaFile, Product
 
 
 def home(request):
+    categories = Category.objects.order_by('name')
+    selected_category = request.GET.get('category', '').strip()
+    search_query = request.GET.get('q', '').strip()
+
     products = Product.objects.filter(
         available=True
-    ).order_by('-created_at')
+    ).select_related('category').order_by('-created_at')
+
+    selected_category_id = None
+    if selected_category.isdigit():
+        selected_category_id = int(selected_category)
+        products = products.filter(category_id=selected_category_id)
+
+    if search_query:
+        products = products.filter(
+            Q(name__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(category__name__icontains=search_query)
+        )
 
     return render(request, 'home.html', {
-        'products': products
+        'products': products,
+        'categories': categories,
+        'selected_category': selected_category_id,
+        'search_query': search_query,
     })
 
 

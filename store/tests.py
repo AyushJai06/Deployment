@@ -46,3 +46,41 @@ class StoreMediaAndStaticTests(TestCase):
     def test_admin_static_css_served_by_whitenoise(self):
         response = self.client.get('/static/admin/css/base.css')
         self.assertEqual(response.status_code, 200)
+
+
+class StoreSearchAndCategoryFilterTests(TestCase):
+    def setUp(self):
+        self.furniture = Category.objects.create(name='Furniture')
+        self.lighting = Category.objects.create(name='Lighting')
+        self.sofa = Product.objects.create(
+            category=self.furniture,
+            name='Velvet Sofa',
+            description='Comfortable living room seating',
+            price=Decimal('15000.00'),
+            stock=2,
+            available=True,
+        )
+        self.lamp = Product.objects.create(
+            category=self.lighting,
+            name='Desk Lamp',
+            description='LED study light',
+            price=Decimal('799.00'),
+            stock=5,
+            available=True,
+        )
+
+    def test_filter_by_category(self):
+        response = self.client.get(f'/?category={self.lighting.id}')
+        self.assertEqual(response.status_code, 200)
+        products = list(response.context['products'])
+        self.assertEqual(products, [self.lamp])
+
+    def test_search_by_keyword_and_category_name(self):
+        response = self.client.get('/?q=Furniture')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context['products']), [self.sofa])
+
+    def test_invalid_category_param_handled_safely(self):
+        response = self.client.get('/?category=abc')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(set(response.context['products']), {self.sofa, self.lamp})
