@@ -9,6 +9,7 @@ from django.db.models import Q
 from decimal import Decimal
 
 from .models import Order, OrderItem
+from accounts.models import UserProfile
 from store.models import Product
 from payment.views import create_checkout_session
 
@@ -52,6 +53,17 @@ def checkout(request):
 
     if not cart_items:
         return redirect('cart_detail')
+
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    initial_data = {
+        'name': (user_profile.full_name if user_profile else '') or request.user.get_full_name() or '',
+        'email': request.user.email or '',
+        'phone': user_profile.phone if user_profile else '',
+        'address': user_profile.address if user_profile else '',
+        'city': user_profile.city if user_profile else '',
+        'state': user_profile.state if user_profile else '',
+        'pincode': user_profile.pincode if user_profile else '',
+    }
 
     if request.method == 'POST':
 
@@ -180,7 +192,8 @@ def checkout(request):
 
     return render(request, 'orders/checkout.html', {
         'cart_items': cart_items,
-        'total': total
+        'total': total,
+        'form_data': initial_data,
     })
 
 
@@ -245,6 +258,17 @@ def my_orders(request):
     order_id_input = ''
     email_input = ''
     allowed_orders = list(request.session.get('allowed_order_ids', []))
+
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    initial_data = {
+        'name': (user_profile.full_name if user_profile else '') or request.user.get_full_name() or '',
+        'email': request.user.email or '',
+        'phone': user_profile.phone if user_profile else '',
+        'address': user_profile.address if user_profile else '',
+        'city': user_profile.city if user_profile else '',
+        'state': user_profile.state if user_profile else '',
+        'pincode': user_profile.pincode if user_profile else '',
+    }
 
     if request.method == 'POST':
         order_id_input = request.POST.get('order_id', '').strip().lstrip('#')

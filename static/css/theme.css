@@ -92,6 +92,7 @@ html[data-theme="dark"] .container,
 html[data-theme="dark"] .box,
 html[data-theme="dark"] .cart-item,
 html[data-theme="dark"] .checkout-item,
+html[data-theme="dark"] .order-card,
 html[data-theme="dark"] .hero {
     background: #111827 !important;
     border-color: #273449 !important;
@@ -145,6 +146,10 @@ html[data-theme="dark"] .item-meta a:hover {
     color: #818CF8 !important;
 }
 
+html[data-theme="dark"] .field label {
+    color: #F9FAFB !important;
+}
+
 /* Paragraphs (#9CA3AF) */
 html[data-theme="dark"] p:not(.price),
 html[data-theme="dark"] .hero p,
@@ -158,7 +163,11 @@ html[data-theme="dark"] footer p,
 html[data-theme="dark"] .meta-box small,
 html[data-theme="dark"] .item-meta small,
 html[data-theme="dark"] .item-details p,
-html[data-theme="dark"] .subtitle {
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .section-sub,
+html[data-theme="dark"] .detail-chip small,
+html[data-theme="dark"] .stat-pill small,
+html[data-theme="dark"] .account-identity p {
     color: #9CA3AF !important;
 }
 
@@ -202,6 +211,8 @@ html[data-theme="dark"] input[type="tel"],
 html[data-theme="dark"] input[type="password"],
 html[data-theme="dark"] textarea,
 html[data-theme="dark"] .meta-box,
+html[data-theme="dark"] .detail-chip,
+html[data-theme="dark"] .stat-pill,
 html[data-theme="dark"] .step:not(.current):not(.done),
 html[data-theme="dark"] .view-link,
 html[data-theme="dark"] .btn-view,

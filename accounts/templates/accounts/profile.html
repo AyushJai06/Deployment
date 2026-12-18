@@ -1,22 +1,784 @@
-
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account | OnStore</title>
+    <script>try{if(localStorage.getItem('onstore-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <script defer src="{% static 'js/theme.js' %}"></script>
+
+    <style>
+        :root {
+            --bg: #f6f8fc;
+            --surface: #ffffff;
+            --surface-soft: #f1f5f9;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --primary: #2563eb;
+            --accent: #4f46e5;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a, .nav-btn {
+            text-decoration: none;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+        }
+
+        .nav-links a:hover, .nav-btn:hover, .nav-links a.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cart-link {
+            position: relative;
+            font-size: 21px !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0 !important;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 50% !important;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 999px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .account-wrap {
+            width: 90%;
+            max-width: 1240px;
+            margin: 34px auto 60px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+        }
+
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .account-identity {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .avatar-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .account-identity h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .account-identity p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .account-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            padding: 10px 16px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-pill small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stat-pill strong {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .continue-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .success-banner {
+            padding: 13px 18px;
+            border-radius: 12px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-banner {
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .saved-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .detail-chip {
+            padding: 12px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .detail-chip.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-chip small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #f8fafc;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .field-errors {
+            color: var(--danger);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .save-btn {
+            margin-top: 16px;
+            width: 100%;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .order-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            background: #ffffff;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        .status-badge.shipped { background: #eef2ff; color: var(--accent); }
+        .status-badge.delivered { background: #ecfdf5; color: var(--success); }
+        .status-badge.cancelled { background: #fef2f2; color: var(--danger); }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 10px 6px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .step i {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .step.done {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: var(--primary);
+        }
+
+        .step.current {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: transparent;
+            color: white;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .meta-box {
+            padding: 10px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .meta-box small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .item-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-meta a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .item-meta small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 960px) {
+            .profile-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .saved-summary, .form-grid, .meta-grid { grid-template-columns: 1fr; }
+            .timeline { grid-template-columns: repeat(2, 1fr); }
+            .account-wrap { width: 94%; }
+            .card { padding: 20px; }
+        }
+    </style>
 </head>
 <body>
 
-    <h1>Welcome, {{ request.user.username }}!</h1>
+    <nav>
+        <a href="/" class="logo">OnStore.</a>
 
-    <p>Email: {{ request.user.email|default:"Not provided" }}</p>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="{% url 'product_list' %}">Products</a>
+            <a href="{% url 'my_orders' %}">My Orders</a>
+            <a href="{% url 'profile' %}" class="active">My Account</a>
 
-    <a href="/" style="display:inline-block; background:#2563eb; color:white; padding:10px 18px; border-radius:6px; text-decoration:none; font-family:Arial,sans-serif; font-size:14px; font-weight:600;">Continue Shopping</a>
-    <a href="{% url 'my_orders' %}" style="display:inline-block; background:#eef2ff; color:#2563eb; padding:10px 18px; border-radius:6px; text-decoration:none; font-family:Arial,sans-serif; font-size:14px; font-weight:600; margin-left:10px;">My Orders</a>
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-btn">Logout</button>
+            </form>
 
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light theme">
+                <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+                <span id="theme-label">Dark</span>
+            </button>
+
+            <a href="{% url 'cart_detail' %}" class="cart-link" aria-label="Shopping Cart">
+                <i class="bi bi-cart3"></i>
+                <span class="cart-count">{{ cart_count }}</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="account-wrap">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="success-banner">
+                    <i class="bi bi-check-circle-fill"></i> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- ACCOUNT HEADER -->
+        <section class="card account-header">
+            <div class="account-identity">
+                <div class="avatar-circle">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <h1>Welcome, {{ profile.full_name|default:request.user.username }}!</h1>
+                    <p>@{{ request.user.username }} · Member since {{ request.user.date_joined|date:"M Y" }}</p>
+                </div>
+            </div>
+
+            <div class="account-stats">
+                <div class="stat-pill">
+                    <small>Orders</small>
+                    <strong>{{ orders_count }}</strong>
+                </div>
+                <div class="stat-pill">
+                    <small>Total Spent</small>
+                    <strong>₹{{ total_spent }}</strong>
+                </div>
+                <a href="{% url 'product_list' %}" class="continue-btn">
+                    <i class="bi bi-bag"></i> Continue Shopping
+                </a>
+            </div>
+        </section>
+
+        <div class="profile-grid">
+
+            <!-- LEFT: SAVED PERSONAL DETAILS & EDIT FORM -->
+            <section class="card">
+                <h2 class="section-title">
+                    <i class="bi bi-person-vcard" style="color:var(--primary);"></i> Personal Details
+                </h2>
+                <p class="section-sub">Your saved details automatically prefill at checkout.</p>
+
+                <div class="saved-summary">
+                    <div class="detail-chip">
+                        <small>Email</small>
+                        <strong>{{ request.user.email|default:"Not set" }}</strong>
+                    </div>
+                    <div class="detail-chip">
+                        <small>Phone</small>
+                        <strong>{{ profile.phone|default:"Not set" }}</strong>
+                    </div>
+                    <div class="detail-chip full">
+                        <small>Saved Delivery Address</small>
+                        {% if profile.address %}
+                            <strong>
+                                {{ profile.address }}{% if profile.city %}, {{ profile.city }}{% endif %}{% if profile.state %}, {{ profile.state }}{% endif %}{% if profile.pincode %} - {{ profile.pincode }}{% endif %}
+                            </strong>
+                        {% else %}
+                            <strong>No address saved yet</strong>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if form.errors %}
+                    <div class="error-banner">Please fix the highlighted fields below.</div>
+                {% endif %}
+
+                <form method="POST" action="{% url 'profile' %}">
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="id_full_name">Full Name</label>
+                            {{ form.full_name }}
+                            {% if form.full_name.errors %}<span class="field-errors">{{ form.full_name.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <div class="field">
+                            <label for="id_email">Email Address</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}<span class="field-errors">{{ form.email.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <div class="field">
+                            <label for="id_phone">Mobile Number</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}<span class="field-errors">{{ form.phone.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <div class="field">
+                            <label for="id_pincode">PIN Code</label>
+                            {{ form.pincode }}
+                            {% if form.pincode.errors %}<span class="field-errors">{{ form.pincode.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <div class="field full">
+                            <label for="id_address">Saved Address</label>
+                            {{ form.address }}
+                            {% if form.address.errors %}<span class="field-errors">{{ form.address.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <div class="field">
+                            <label for="id_city">City</label>
+                            {{ form.city }}
+                            {% if form.city.errors %}<span class="field-errors">{{ form.city.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <div class="field">
+                            <label for="id_state">State</label>
+                            {{ form.state }}
+                            {% if form.state.errors %}<span class="field-errors">{{ form.state.errors|join:", " }}</span>{% endif %}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        <i class="bi bi-check2-circle"></i> Update Personal Details
+                    </button>
+                </form>
+            </section>
+
+            <!-- RIGHT: ORDER HISTORY -->
+            <section class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                    <div>
+                        <h2 class="section-title" style="margin-bottom:2px;">
+                            <i class="bi bi-clock-history" style="color:var(--primary);"></i> Order History
+                        </h2>
+                        <p class="section-sub" style="margin-bottom:0;">Track status and items for your orders.</p>
+                    </div>
+                    <a href="{% url 'my_orders' %}" style="font-size:13px; font-weight:700; color:var(--primary); text-decoration:none;">
+                        Full Orders View <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                {% for entry in order_cards %}
+                    {% with order=entry.order %}
+                        <div class="order-card">
+                            <div class="order-top">
+                                <div>
+                                    <strong style="font-size:16px;">Order #{{ order.id }}</strong>
+                                    <div style="color:var(--muted); font-size:12px;">{{ order.created_at|date:"M d, Y, h:i A" }}</div>
+                                </div>
+                                <span class="status-badge {{ order.status|lower }}">
+                                    {{ order.status }}
+                                </span>
+                            </div>
+
+                            {% if order.status == 'Cancelled' %}
+                                <div class="error-banner" style="margin-bottom:14px;">
+                                    <i class="bi bi-x-circle"></i> This order was cancelled.
+                                </div>
+                            {% else %}
+                                <div class="timeline">
+                                    {% for step_name in timeline %}
+                                        <div class="step {% if forloop.counter0 < entry.step_index %}done{% elif forloop.counter0 == entry.step_index %}current{% endif %}">
+                                            {% if step_name == 'Pending' %}
+                                                <i class="bi bi-receipt"></i>
+                                            {% elif step_name == 'Confirmed' %}
+                                                <i class="bi bi-check2-circle"></i>
+                                            {% elif step_name == 'Shipped' %}
+                                                <i class="bi bi-truck"></i>
+                                            {% else %}
+                                                <i class="bi bi-box-seam"></i>
+                                            {% endif %}
+                                            <span>{{ step_name }}</span>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <div class="meta-grid">
+                                <div class="meta-box">
+                                    <small>Total</small>
+                                    <strong>₹{{ order.total_amount }}</strong>
+                                </div>
+                                <div class="meta-box">
+                                    <small>Payment</small>
+                                    <strong>{{ order.get_payment_method_display }}</strong>
+                                </div>
+                                <div class="meta-box">
+                                    <small>Ship To</small>
+                                    <strong>{{ order.city }}, {{ order.state }}</strong>
+                                </div>
+                            </div>
+
+                            {% for item in order.items.all %}
+                                <div class="item-row">
+                                    <div class="item-left">
+                                        {% if item.product.available %}
+                                            <a href="{% url 'product_detail' item.product.id %}" class="item-thumb" aria-label="View {{ item.product.name }}">
+                                                {% if item.product.image %}
+                                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" loading="lazy" decoding="async">
+                                                {% else %}
+                                                    <i class="bi bi-image" style="font-size:18px; color:var(--muted);"></i>
+                                                {% endif %}
+                                            </a>
+                                        {% else %}
+                                            <div class="item-thumb">
+                                                {% if item.product.image %}
+                                                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" loading="lazy" decoding="async">
+                                                {% else %}
+                                                    <i class="bi bi-image" style="font-size:18px; color:var(--muted);"></i>
+                                                {% endif %}
+                                            </div>
+                                        {% endif %}
+                                        <div class="item-meta">
+                                            {% if item.product.available %}
+                                                <a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a>
+                                            {% else %}
+                                                <strong>{{ item.product.name }}</strong>
+                                            {% endif %}
+                                            <small>Qty: {{ item.quantity }}</small>
+                                        </div>
+                                    </div>
+                                    <strong>₹{{ item.price }}</strong>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endwith %}
+                {% empty %}
+                    <div class="empty-orders">
+                        <i class="bi bi-bag-x" style="font-size:36px; color:var(--primary);"></i>
+                        <p style="margin-top:8px;">You haven't placed any orders yet.</p>
+                        <a href="{% url 'product_list' %}" class="continue-btn" style="margin-top:14px;">Start Shopping</a>
+                    </div>
+                {% endfor %}
+            </section>
+
+        </div>
+
+    </main>
 
 </body>
 </html>

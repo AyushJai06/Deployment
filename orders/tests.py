@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.test import Client, TestCase
 from django.urls import reverse
+from accounts.models import UserProfile
 from store.models import Category, Product
 from .models import Order
 
@@ -162,3 +163,28 @@ class OrderCheckoutTests(TestCase):
         self.assertEqual(throttled.status_code, 200)
         self.assertIn('Too many lookup attempts', throttled.context['error'])
         self.assertEqual(throttled.context['order_cards'], [])
+
+    def test_checkout_prefills_saved_user_profile(self):
+        self.buyer.email = 'saved@example.com'
+        self.buyer.save(update_fields=['email'])
+        UserProfile.objects.create(
+            user=self.buyer,
+            full_name='Saved Buyer',
+            phone='9988776655',
+            address='99 Residency Rd',
+            city='Bengaluru',
+            state='KA',
+            pincode='560001',
+        )
+
+        self.client.force_login(self.buyer)
+        session = self.client.session
+        session['cart'] = {str(self.product.id): 1}
+        session.save()
+
+        resp = self.client.get(reverse('checkout'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.context['form_data']['name'], 'Saved Buyer')
+        self.assertEqual(resp.context['form_data']['email'], 'saved@example.com')
+        self.assertEqual(resp.context['form_data']['phone'], '9988776655')
+        self.assertEqual(resp.context['form_data']['pincode'], '560001')

@@ -150,26 +150,26 @@
         {% csrf_token %}
 
         <label>Full Name</label>
-        <input type="text" name="name" required>
+        <input type="text" name="name" value="{{ form_data.name|default:'' }}" required>
 
         <label>Email Address</label>
-        <input type="email" name="email" required>
+        <input type="email" name="email" value="{{ form_data.email|default:'' }}" required>
 
         <label>Mobile Number</label>
-        <input type="tel" name="phone"
+        <input type="tel" name="phone" value="{{ form_data.phone|default:'' }}"
                pattern="[0-9]{10,15}" required>
 
         <label>Full Address</label>
-        <textarea name="address" required></textarea>
+        <textarea name="address" required>{{ form_data.address|default:'' }}</textarea>
 
         <label>City</label>
-        <input type="text" name="city" required>
+        <input type="text" name="city" value="{{ form_data.city|default:'' }}" required>
 
         <label>State</label>
-        <input type="text" name="state" required>
+        <input type="text" name="state" value="{{ form_data.state|default:'' }}" required>
 
         <label>PIN Code</label>
-        <input type="text" name="pincode"
+        <input type="text" name="pincode" value="{{ form_data.pincode|default:'' }}"
                pattern="[0-9]{6}" required>
 
         <div class="summary">

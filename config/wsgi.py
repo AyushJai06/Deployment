@@ -25,6 +25,7 @@ if os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'):
                 cursor.execute('SELECT 1 FROM store_mediafile LIMIT 1')
                 cursor.execute('SELECT user_id FROM orders_order LIMIT 1')
                 cursor.execute('SELECT 1 FROM axes_accessattempt LIMIT 1')
+                cursor.execute('SELECT 1 FROM accounts_userprofile LIMIT 1')
             schema_ready = True
         except Exception:
             schema_ready = False
