@@ -20,8 +20,8 @@
                 label.textContent = 'Light';
                 btn.setAttribute('aria-pressed', 'true');
             } else {
-                icon.className = 'bi bi-circle-half';
-                label.textContent = 'Grey';
+                icon.className = 'bi bi-moon-stars-fill';
+                label.textContent = 'Dark';
                 btn.setAttribute('aria-pressed', 'false');
             }
         }

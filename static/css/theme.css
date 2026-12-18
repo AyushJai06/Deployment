@@ -1,4 +1,4 @@
-/* Theme toggle button (light + light-grey) */
+/* Theme toggle button (light + midnight navy dark) */
 .theme-toggle {
     display: inline-flex;
     align-items: center;
@@ -21,56 +21,56 @@
     transform: translateY(-1px);
 }
 
-/* Cool Light Grey Theme */
+/* Midnight Navy Dark Theme */
 html[data-theme="dark"] {
-    color-scheme: light;
+    color-scheme: dark;
 }
 
 html[data-theme="dark"] body {
     background:
-        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.08), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.08), transparent 34%),
-        #cfd5df !important;
-    color: #0f172a !important;
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.14), transparent 36%),
+        #0b1120 !important;
+    color: #f1f5f9 !important;
 }
 
 html[data-theme="dark"] nav {
-    background: rgba(214, 220, 229, 0.88) !important;
-    border-bottom-color: #b8c0ce !important;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08) !important;
+    background: rgba(11, 17, 32, 0.88) !important;
+    border-bottom-color: #1e293b !important;
+    box-shadow: 0 4px 22px rgba(2, 6, 23, 0.5) !important;
 }
 
 html[data-theme="dark"] .nav-links a,
 html[data-theme="dark"] .nav-btn {
-    color: #1e293b !important;
+    color: #cbd5e1 !important;
 }
 
 html[data-theme="dark"] .nav-links a:hover,
 html[data-theme="dark"] .nav-btn:hover,
 html[data-theme="dark"] .nav-links a.active {
-    color: #1d4ed8 !important;
-    background: rgba(37, 99, 235, 0.12) !important;
+    color: #93c5fd !important;
+    background: rgba(59, 130, 246, 0.18) !important;
 }
 
 html[data-theme="dark"] .theme-toggle {
-    background: #bcc4d2;
-    border-color: #9ea8ba;
-    color: #0f172a;
+    background: #172554;
+    border-color: #253b73;
+    color: #fde68a;
 }
 
 html[data-theme="dark"] .theme-toggle:hover {
-    background: #aeb7c7;
-    color: #0f172a;
+    background: #1e3a8a;
+    color: #fef3c7;
 }
 
 html[data-theme="dark"] .cart-link {
-    background: #dde2eb !important;
-    border-color: #b8c0ce !important;
-    color: #0f172a !important;
+    background: #16213a !important;
+    border-color: #243456 !important;
+    color: #f8fafc !important;
 }
 
 html[data-theme="dark"] .cart-count {
-    border-color: #dde2eb !important;
+    border-color: #0b1120 !important;
 }
 
 html[data-theme="dark"] .filter-bar,
@@ -88,32 +88,32 @@ html[data-theme="dark"] .container,
 html[data-theme="dark"] .box,
 html[data-theme="dark"] .cart-item,
 html[data-theme="dark"] .checkout-item {
-    background: #e6eaf0 !important;
-    border-color: #bfc7d4 !important;
-    color: #0f172a !important;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    background: #111a2e !important;
+    border-color: #1e2c4a !important;
+    color: #f1f5f9 !important;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45) !important;
 }
 
 html[data-theme="dark"] .summary {
-    background: #dde2eb !important;
-    border: 1px solid #b8c0ce !important;
+    background: #16213a !important;
+    border: 1px solid #243456 !important;
 }
 
 html[data-theme="dark"] .hero {
     background:
-        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.16), transparent 42%),
-        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.14), transparent 40%),
-        linear-gradient(135deg, #dce2ec 0%, #cfd7e6 55%, #c5d0e3 100%) !important;
-    border-color: #b4bfd2 !important;
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12) !important;
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.28), transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.18), transparent 40%),
+        linear-gradient(135deg, #111c36 0%, #172554 55%, #1e1b4b 100%) !important;
+    border-color: #273c75 !important;
+    box-shadow: 0 22px 50px rgba(2, 6, 23, 0.55) !important;
 }
 
 html[data-theme="dark"] .hero-badge,
 html[data-theme="dark"] .hero-image,
 html[data-theme="dark"] .feature-icon {
-    background: #eef1f6 !important;
-    border-color: #c2cad7 !important;
-    color: #1d4ed8 !important;
+    background: rgba(15, 23, 42, 0.78) !important;
+    border-color: #2b3f6b !important;
+    color: #93c5fd !important;
 }
 
 html[data-theme="dark"] .hero h1,
@@ -126,7 +126,7 @@ html[data-theme="dark"] .item-meta a,
 html[data-theme="dark"] .price,
 html[data-theme="dark"] .details h1,
 html[data-theme="dark"] .container h1 {
-    color: #0f172a !important;
+    color: #f8fafc !important;
 }
 
 html[data-theme="dark"] .hero p,
@@ -141,7 +141,7 @@ html[data-theme="dark"] .meta-box small,
 html[data-theme="dark"] .item-meta small,
 html[data-theme="dark"] .item-details p,
 html[data-theme="dark"] .subtitle {
-    color: #475569 !important;
+    color: #94a3b8 !important;
 }
 
 html[data-theme="dark"] .filter-bar input[type="text"],
@@ -157,9 +157,9 @@ html[data-theme="dark"] .step:not(.current):not(.done),
 html[data-theme="dark"] .view-link,
 html[data-theme="dark"] .btn-view,
 html[data-theme="dark"] .clear-btn {
-    background: #d8dee8 !important;
-    border-color: #b4becd !important;
-    color: #0f172a !important;
+    background: #17223b !important;
+    border-color: #263659 !important;
+    color: #f1f5f9 !important;
 }
 
 html[data-theme="dark"] .filter-bar input[type="text"]::placeholder,
@@ -168,33 +168,43 @@ html[data-theme="dark"] .field input::placeholder {
 }
 
 html[data-theme="dark"] .step.done {
-    background: #dbeafe !important;
-    border-color: #93c5fd !important;
-    color: #1d4ed8 !important;
+    background: rgba(37, 99, 235, 0.24) !important;
+    border-color: #3b82f6 !important;
+    color: #93c5fd !important;
 }
 
 html[data-theme="dark"] .product-media,
 html[data-theme="dark"] .item-thumb,
 html[data-theme="dark"] .cart-product-image,
 html[data-theme="dark"] .item-image img {
-    background: #ffffff !important;
-    border-color: #c2cad7 !important;
+    background: #f8fafc !important;
+    border-color: #1e2c4a !important;
 }
 
 html[data-theme="dark"] .no-image {
-    background: #dce2ec !important;
-    color: #475569 !important;
+    background: #17223b !important;
+    color: #94a3b8 !important;
 }
 
 html[data-theme="dark"] .product-footer,
 html[data-theme="dark"] .order-top,
 html[data-theme="dark"] .item-row {
-    border-color: #cbd3e0 !important;
+    border-color: #1e2c4a !important;
 }
 
 html[data-theme="dark"] .category {
-    background: #dbeafe !important;
-    color: #1d4ed8 !important;
+    background: rgba(59, 130, 246, 0.2) !important;
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .stock {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .out-stock {
+    background: rgba(239, 68, 68, 0.18) !important;
+    color: #fca5a5 !important;
 }
 
 html[data-theme="dark"] .view-link:hover,
