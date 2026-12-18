@@ -30,3 +30,13 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class MediaFile(models.Model):
+    name = models.CharField(max_length=500, unique=True)
+    content_type = models.CharField(max_length=100, default='application/octet-stream')
+    data = models.BinaryField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name

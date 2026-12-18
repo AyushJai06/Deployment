@@ -20,7 +20,7 @@ if os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL'):
         from django.core.management import call_command
         from django.db import connection
 
-        if 'store_product' not in connection.introspection.table_names():
+        if 'store_mediafile' not in connection.introspection.table_names():
             call_command('migrate', interactive=False)
     except Exception:
         pass

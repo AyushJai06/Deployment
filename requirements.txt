@@ -12,3 +12,4 @@ sqlparse==0.6.1
 stripe
 tzdata==2026.6
 urllib3==2.8.0
+whitenoise
