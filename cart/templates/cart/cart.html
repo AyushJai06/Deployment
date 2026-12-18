@@ -99,19 +99,25 @@
 
         <div class="product-info">
 
-            {% if item.product.image %}
-                <img src="{{ item.product.image.url }}"
-                     alt="{{ item.product.name }}"
-                     class="cart-product-image">
-            {% else %}
-                <div class="cart-product-image">
-                    No Image
-                </div>
-            {% endif %}
+            <a href="{% url 'product_detail' item.product.id %}" aria-label="View {{ item.product.name }}">
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}"
+                         alt="{{ item.product.name }}"
+                         class="cart-product-image">
+                {% else %}
+                    <div class="cart-product-image">
+                        No Image
+                    </div>
+                {% endif %}
+            </a>
 
             <div class="product-details">
 
-                <h3>{{ item.product.name }}</h3>
+                <h3>
+                    <a href="{% url 'product_detail' item.product.id %}" style="text-decoration:none; color:inherit;">
+                        {{ item.product.name }}
+                    </a>
+                </h3>
 
                 <p>Price: ₹{{ item.product.price }}</p>
 

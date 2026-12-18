@@ -472,13 +472,23 @@
                     {% for item in order.items.all %}
                         <div class="item-row">
                             <div class="item-left">
-                                <div class="item-thumb">
-                                    {% if item.product.image %}
-                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
-                                    {% else %}
-                                        <i class="bi bi-image" style="font-size:20px; color:var(--muted);"></i>
-                                    {% endif %}
-                                </div>
+                                {% if item.product.available %}
+                                    <a href="{% url 'product_detail' item.product.id %}" class="item-thumb" aria-label="View {{ item.product.name }}">
+                                        {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                                        {% else %}
+                                            <i class="bi bi-image" style="font-size:20px; color:var(--muted);"></i>
+                                        {% endif %}
+                                    </a>
+                                {% else %}
+                                    <div class="item-thumb">
+                                        {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                                        {% else %}
+                                            <i class="bi bi-image" style="font-size:20px; color:var(--muted);"></i>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
                                 <div class="item-meta">
                                     {% if item.product.available %}
                                         <a href="{% url 'product_detail' item.product.id %}">{{ item.product.name }}</a>

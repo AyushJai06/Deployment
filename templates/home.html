@@ -572,6 +572,8 @@
             justify-content: center;
             background: #ffffff;
             border-bottom: 1px solid #f1f5f9;
+            text-decoration: none;
+            cursor: pointer;
         }
 
         .product-card img {
@@ -1042,7 +1044,9 @@
 
                 <div class="product-card">
 
-                    <div class="product-media">
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="product-media"
+                       aria-label="View {{ product.name }}">
                         {% if product.image %}
 
                             <img src="{{ product.image.url }}"
@@ -1056,7 +1060,7 @@
                             </div>
 
                         {% endif %}
-                    </div>
+                    </a>
 
 
                     <div class="product-info">
