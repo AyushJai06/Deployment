@@ -24,7 +24,8 @@ def register(request):
 
         if form.is_valid():
             user = form.save()
-            login(request, user)
+            UserProfile.objects.get_or_create(user=user)
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend')
 
             messages.success(
                 request,

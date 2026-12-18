@@ -107,3 +107,17 @@ class AccountSecurityTests(TestCase):
         self.assertTrue(resp.context['form'].errors)
         self.assertIn('phone', resp.context['form'].errors)
         self.assertIn('pincode', resp.context['form'].errors)
+
+    def test_register_creates_user_and_logs_in(self):
+        response = self.client.post(
+            reverse('register'),
+            {
+                'username': 'newshopper',
+                'password1': 'UniqueStrongPassword!99',
+                'password2': 'UniqueStrongPassword!99',
+            },
+        )
+        self.assertRedirects(response, reverse('home'))
+        created = User.objects.get(username='newshopper')
+        self.assertTrue(UserProfile.objects.filter(user=created).exists())
+        self.assertEqual(int(self.client.session['_auth_user_id']), created.id)
