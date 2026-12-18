@@ -73,6 +73,8 @@ def _media_response(data, content_type, etag):
     response = HttpResponse(data, content_type=content_type)
     response['ETag'] = etag
     response['Cache-Control'] = 'public, max-age=604800, stale-while-revalidate=86400'
+    response['Content-Security-Policy'] = "default-src 'none'; sandbox"
+    response['X-Content-Type-Options'] = 'nosniff'
     return response
 
 

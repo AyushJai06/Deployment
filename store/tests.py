@@ -42,6 +42,11 @@ class StoreMediaAndStaticTests(TestCase):
         self.assertEqual(response['Content-Type'], 'image/png')
         self.assertEqual(response.content, png_bytes)
         self.assertIn('ETag', response)
+        self.assertEqual(
+            response['Content-Security-Policy'],
+            "default-src 'none'; sandbox",
+        )
+        self.assertEqual(response['X-Content-Type-Options'], 'nosniff')
 
         cached_resp = self.client.get(
             product.image.url,
@@ -63,6 +68,7 @@ class StoreMediaAndStaticTests(TestCase):
         self.assertEqual(js_resp.status_code, 200)
         self.assertEqual(home_resp.status_code, 200)
         self.assertContains(home_resp, 'id="theme-toggle"')
+        self.assertIn('Content-Security-Policy-Report-Only', home_resp)
 
 
 class StoreSearchAndCategoryFilterTests(TestCase):
